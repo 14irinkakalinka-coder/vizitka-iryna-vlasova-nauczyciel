@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iryna Vlasova - Wizytówka</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-top: #21003f;
+      --bg-mid: #4a0a79;
+      --bg-bot: #7a27c7;
+      --accent-1: #e8b7ff;
+      --accent-2: #b767ff;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.24);
+      --text: #fdf7ff;
+      --text-soft: #f0d9ff;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: linear-gradient(to bottom, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-shape {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(48px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+
+    .shape-1 {
+      width: 260px;
+      height: 260px;
+      background: #cf8dff;
+      top: -50px;
+      left: -70px;
+    }
+
+    .shape-2 {
+      width: 300px;
+      height: 300px;
+      background: #8d3fe1;
+      bottom: -90px;
+      right: -80px;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-10px) translateX(0); }
+      to { transform: translateY(12px) translateX(10px); }
+    }
+
+    /* Math symbols background */
+    .math-symbols {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .math-symbol {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.32;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: bold;
+    }
+
+    .math-symbol:nth-child(1)  { animation: float-chaos-1 7.8s ease-in-out infinite; }
+    .math-symbol:nth-child(2)  { animation: float-chaos-2 6.2s ease-in-out infinite; }
+    .math-symbol:nth-child(3)  { animation: float-chaos-3 8.5s ease-in-out infinite; }
+    .math-symbol:nth-child(4)  { animation: float-chaos-4 5.9s ease-in-out infinite; }
+    .math-symbol:nth-child(5)  { animation: float-chaos-1 9.1s ease-in-out infinite; }
+    .math-symbol:nth-child(6)  { animation: float-chaos-2 7.3s ease-in-out infinite; }
+    .math-symbol:nth-child(7)  { animation: float-chaos-3 6.8s ease-in-out infinite; }
+    .math-symbol:nth-child(8)  { animation: float-chaos-4 8.2s ease-in-out infinite; }
+    .math-symbol:nth-child(9)  { animation: float-chaos-1 7.1s ease-in-out infinite; }
+    .math-symbol:nth-child(10) { animation: float-chaos-2 8.9s ease-in-out infinite; }
+    .math-symbol:nth-child(11) { animation: float-chaos-3 6.5s ease-in-out infinite; }
+    .math-symbol:nth-child(12) { animation: float-chaos-4 7.6s ease-in-out infinite; }
+    .math-symbol:nth-child(13) { animation: float-chaos-1 8.4s ease-in-out infinite; }
+    .math-symbol:nth-child(14) { animation: float-chaos-2 6.9s ease-in-out infinite; }
+    .math-symbol:nth-child(15) { animation: float-chaos-3 7.9s ease-in-out infinite; }
+    .math-symbol:nth-child(16) { animation: float-chaos-4 6.1s ease-in-out infinite; }
+    .math-symbol:nth-child(17) { animation: float-chaos-1 8.7s ease-in-out infinite; }
+    .math-symbol:nth-child(18) { animation: float-chaos-2 7.4s ease-in-out infinite; }
+    .math-symbol:nth-child(19) { animation: float-chaos-3 9.3s ease-in-out infinite; }
+    .math-symbol:nth-child(20) { animation: float-chaos-4 6.7s ease-in-out infinite; }
+    .math-symbol:nth-child(21) { animation: float-chaos-1 8.1s ease-in-out infinite; }
+    .math-symbol:nth-child(22) { animation: float-chaos-2 7.0s ease-in-out infinite; }
+    .math-symbol:nth-child(23) { animation: float-chaos-3 6.4s ease-in-out infinite; }
+    .math-symbol:nth-child(24) { animation: float-chaos-4 9.5s ease-in-out infinite; }
+    .math-symbol:nth-child(25) { animation: float-chaos-1 7.2s ease-in-out infinite; }
+    .math-symbol:nth-child(26) { animation: float-chaos-2 8.6s ease-in-out infinite; }
+    .math-symbol:nth-child(27) { animation: float-chaos-3 6.3s ease-in-out infinite; }
+    .math-symbol:nth-child(28) { animation: float-chaos-4 7.7s ease-in-out infinite; }
+    .math-symbol:nth-child(29) { animation: float-chaos-1 9.0s ease-in-out infinite; }
+    .math-symbol:nth-child(30) { animation: float-chaos-2 6.6s ease-in-out infinite; }
+    .math-symbol:nth-child(31) { animation: float-chaos-3 8.3s ease-in-out infinite; }
+    .math-symbol:nth-child(32) { animation: float-chaos-4 7.5s ease-in-out infinite; }
+    .math-symbol:nth-child(33) { animation: float-chaos-1 6.0s ease-in-out infinite; }
+    .math-symbol:nth-child(34) { animation: float-chaos-2 9.2s ease-in-out infinite; }
+    .math-symbol:nth-child(35) { animation: float-chaos-3 7.8s ease-in-out infinite; }
+    .math-symbol:nth-child(36) { animation: float-chaos-4 6.2s ease-in-out infinite; }
+    .math-symbol:nth-child(37) { animation: float-chaos-1 8.8s ease-in-out infinite; }
+    .math-symbol:nth-child(38) { animation: float-chaos-2 7.3s ease-in-out infinite; }
+    .math-symbol:nth-child(39) { animation: float-chaos-3 9.4s ease-in-out infinite; }
+    .math-symbol:nth-child(40) { animation: float-chaos-4 6.9s ease-in-out infinite; }
+
+    @keyframes float-chaos-1 {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.32; }
+      25% { transform: translateY(-25px) translateX(15px) rotate(12deg); opacity: 0.28; }
+      50% { transform: translateY(10px) translateX(-20px) rotate(-8deg); opacity: 0.32; }
+      75% { transform: translateY(-15px) translateX(18px) rotate(15deg); opacity: 0.26; }
+      100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.32; }
+    }
+
+    @keyframes float-chaos-2 {
+      0% { transform: translateY(10px) translateX(-5px) rotate(45deg); opacity: 0.28; }
+      25% { transform: translateY(-18px) translateX(22px) rotate(-20deg); opacity: 0.32; }
+      50% { transform: translateY(5px) translateX(-15px) rotate(30deg); opacity: 0.30; }
+      75% { transform: translateY(-22px) translateX(10px) rotate(-12deg); opacity: 0.32; }
+      100% { transform: translateY(10px) translateX(-5px) rotate(45deg); opacity: 0.28; }
+    }
+
+    @keyframes float-chaos-3 {
+      0% { transform: translateY(-8px) translateX(12px) rotate(-25deg); opacity: 0.30; }
+      25% { transform: translateY(15px) translateX(-18px) rotate(8deg); opacity: 0.32; }
+      50% { transform: translateY(-12px) translateX(20px) rotate(-35deg); opacity: 0.26; }
+      75% { transform: translateY(8px) translateX(-10px) rotate(18deg); opacity: 0.32; }
+      100% { transform: translateY(-8px) translateX(12px) rotate(-25deg); opacity: 0.30; }
+    }
+
+    @keyframes float-chaos-4 {
+      0% { transform: translateY(5px) translateX(0) rotate(60deg); opacity: 0.32; }
+      25% { transform: translateY(-20px) translateX(-16px) rotate(-15deg); opacity: 0.28; }
+      50% { transform: translateY(12px) translateX(18px) rotate(45deg); opacity: 0.32; }
+      75% { transform: translateY(-10px) translateX(-12px) rotate(-5deg); opacity: 0.30; }
+      100% { transform: translateY(5px) translateX(0) rotate(60deg); opacity: 0.32; }
+    }
+
+    .card {
+      width: min(100%, 560px);
+      margin: auto;
+      align-self: center;
+      justify-self: center;
+      position: relative;
+      z-index: 1;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 30px 24px;
+      box-shadow: 0 12px 36px rgba(35, 0, 65, 0.42);
+      text-align: center;
+      animation: card-in 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+    }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .name {
+      font-size: clamp(34px, 8vw, 52px);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #ffd8ff 35%, #be7cff 70%, #ffffff 100%);
+      background-size: 180% 180%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4s linear infinite;
+      text-shadow: 0 0 22px rgba(217, 139, 255, 0.55);
+    }
+
+    @keyframes shimmer {
+      from { background-position: 0 50%; }
+      to { background-position: 180% 50%; }
+    }
+
+    .role-list {
+      list-style: none;
+      margin: 16px auto 20px;
+      display: grid;
+      gap: 8px;
+      max-width: 480px;
+    }
+
+    .role-list li {
+      background: rgba(116, 31, 179, 0.36);
+      border: 1px solid rgba(212, 149, 255, 0.42);
+      color: var(--text-soft);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 15px;
+    }
+
+    .books {
+      margin: 4px auto 18px;
+      max-width: 500px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(220, 170, 255, 0.45);
+      background: rgba(110, 36, 168, 0.28);
+      color: #f8eaff;
+    }
+
+    .books-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 8px;
+      color: #ffe7ff;
+    }
+
+    .books-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .books-list li {
+      font-size: 14px;
+      line-height: 1.35;
+      color: #f4ddff;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0 26px;
+    }
+
+    .social {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      text-decoration: none;
+    }
+
+    .social:hover {
+      transform: translateY(-4px) scale(1.08);
+      background: rgba(201, 110, 255, 0.32);
+      box-shadow: 0 8px 20px rgba(129, 30, 200, 0.5);
+    }
+
+    .social svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #8428d6 0%, #b44cff 55%, #dd95ff 100%);
+      box-shadow: 0 8px 26px rgba(108, 22, 176, 0.52);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(108, 22, 176, 0.62);
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+      transform: translateX(-120%);
+      animation: cta-light 2.8s ease-in-out infinite;
+    }
+
+    @keyframes cta-light {
+      0% { transform: translateX(-120%); }
+      55% { transform: translateX(120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #f5e7ff;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 16px;
+        border-radius: 20px;
+      }
+
+      .role-list li {
+        font-size: 14px;
+      }
+
+      .social {
+        width: 46px;
+        height: 46px;
+      }
+
+      .cta {
+        width: 100%;
+      }
+
+      .math-symbol {
+        font-size: 1.8rem;
+      }
+
+      .toy-icon {
+        width: 48px;
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shape shape-1" aria-hidden="true"></div>
+  <div class="bg-shape shape-2" aria-hidden="true"></div>
+
+  <!-- Toy icons background -->
+  <div class="math-symbols" aria-hidden="true">
+
+    <!-- Teddy bear -->
+    <div class="math-symbol toy-icon" style="top: 8%; left: 2%; animation-delay: 0.3s;">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="60" height="60">
+        <circle cx="12" cy="12" r="8" fill="rgba(255,220,255,0.45)"/>
+        <circle cx="52" cy="12" r="8" fill="rgba(255,220,255,0.45)"/>
+        <ellipse cx="32" cy="34" rx="18" ry="20" fill="rgba(255,220,255,0.45)"/>
+        <circle cx="32" cy="22" r="12" fill="rgba(255,220,255,0.45)"/>
+        <circle cx="26" cy="19" r="2.5" fill="rgba(200,130,255,0.7)"/>
+        <circle cx="38" cy="19" r="2.5" fill="rgba(200,130,255,0.7)"/>
+        <ellipse cx="32" cy="24" rx="4" ry="2.5" fill="rgba(200,130,255,0.5)"/>
+        <circle cx="24" cy="40" r="5" fill="rgba(230,180,255,0.45)"/>
+        <circle cx="40" cy="40" r="5" fill="rgba(230,180,255,0.45)"/>
+      </svg>
+    </div>
+
+    <!-- Star -->
+    <div class="math-symbol toy-icon" style="top: 22%; right: 3%; animation-delay: 0.7s;">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="55" height="55">
+        <polygon points="32,4 39,24 60,24 44,37 50,58 32,45 14,58 20,37 4,24 25,24" fill="rgba(255,240,180,0.45)" stroke="rgba(255,210,100,0.5)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- Balloon -->
+    <div class="math-symbol toy-icon" style="top: 55%; right: 3%; animation-delay: 1.1s;">
+      <svg viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="50" height="65">
+        <ellipse cx="32" cy="28" rx="20" ry="24" fill="rgba(255,160,230,0.42)" stroke="rgba(255,120,220,0.5)" stroke-width="1.5"/>
+        <path d="M32 52 Q34 58 32 64" stroke="rgba(255,180,240,0.6)" stroke-width="2" fill="none"/>
+        <path d="M28 52 Q32 56 36 52" stroke="rgba(255,180,240,0.5)" stroke-width="1.5" fill="none"/>
+        <ellipse cx="26" cy="22" rx="5" ry="7" fill="rgba(255,255,255,0.15)"/>
+      </svg>
+    </div>
+
+    <!-- Cube/block -->
+    <div class="math-symbol toy-icon" style="bottom: 18%; left: 2%; animation-delay: 0.5s;">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="55" height="55">
+        <rect x="12" y="20" width="36" height="36" rx="4" fill="rgba(180,220,255,0.42)" stroke="rgba(140,190,255,0.5)" stroke-width="1.5"/>
+        <polygon points="12,20 32,8 52,20" fill="rgba(210,235,255,0.42)" stroke="rgba(140,190,255,0.5)" stroke-width="1.5"/>
+        <polygon points="52,20 64,28 64,56 52,56" fill="rgba(150,200,255,0.35)" stroke="rgba(140,190,255,0.5)" stroke-width="1.5"/>
+        <text x="22" y="44" font-size="16" fill="rgba(200,230,255,0.65)" font-weight="bold">A</text>
+      </svg>
+    </div>
+
+    <!-- Rocket -->
+    <div class="math-symbol toy-icon" style="top: 40%; left: 2%; animation-delay: 1.4s;">
+      <svg viewBox="0 0 48 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="72">
+        <path d="M24 4 C16 16 12 28 12 44 L36 44 C36 28 32 16 24 4Z" fill="rgba(220,180,255,0.42)" stroke="rgba(200,140,255,0.5)" stroke-width="1.5"/>
+        <rect x="14" y="44" width="20" height="14" rx="2" fill="rgba(200,160,255,0.42)" stroke="rgba(200,140,255,0.5)" stroke-width="1.5"/>
+        <path d="M14 56 L6 68 L14 64" fill="rgba(255,180,220,0.42)" stroke="rgba(255,150,200,0.5)" stroke-width="1.5"/>
+        <path d="M34 56 L42 68 L34 64" fill="rgba(255,180,220,0.42)" stroke="rgba(255,150,200,0.5)" stroke-width="1.5"/>
+        <circle cx="24" cy="28" r="6" fill="rgba(180,240,255,0.5)" stroke="rgba(140,220,255,0.6)" stroke-width="1.5"/>
+        <path d="M16 64 Q24 72 32 64" fill="rgba(255,160,100,0.4)" stroke="rgba(255,140,80,0.5)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Rainbow -->
+    <div class="math-symbol toy-icon" style="bottom: 5%; right: 5%; animation-delay: 0.9s;">
+      <svg viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg" width="72" height="46">
+        <path d="M4 48 Q40 2 76 48" stroke="rgba(255,120,120,0.45)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M10 48 Q40 10 70 48" stroke="rgba(255,200,80,0.45)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M16 48 Q40 18 64 48" stroke="rgba(120,220,140,0.45)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M22 48 Q40 26 58 48" stroke="rgba(120,180,255,0.45)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M28 48 Q40 32 52 48" stroke="rgba(200,140,255,0.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Abacus -->
+    <div class="math-symbol toy-icon" style="top: 72%; right: 2%; animation-delay: 1.6s;">
+      <svg viewBox="0 0 72 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="66" height="52">
+        <rect x="4" y="4" width="64" height="48" rx="6" stroke="rgba(230,190,255,0.5)" stroke-width="2" fill="rgba(180,140,255,0.12)"/>
+        <line x1="4" y1="18" x2="68" y2="18" stroke="rgba(200,160,255,0.5)" stroke-width="1.5"/>
+        <line x1="4" y1="32" x2="68" y2="32" stroke="rgba(200,160,255,0.5)" stroke-width="1.5"/>
+        <line x1="4" y1="46" x2="68" y2="46" stroke="rgba(200,160,255,0.5)" stroke-width="1.5"/>
+        <circle cx="18" cy="11" r="5" fill="rgba(255,150,150,0.55)"/>
+        <circle cx="32" cy="11" r="5" fill="rgba(255,200,100,0.55)"/>
+        <circle cx="50" cy="11" r="5" fill="rgba(150,220,150,0.55)"/>
+        <circle cx="62" cy="11" r="5" fill="rgba(150,180,255,0.55)"/>
+        <circle cx="14" cy="25" r="5" fill="rgba(255,180,220,0.55)"/>
+        <circle cx="28" cy="25" r="5" fill="rgba(200,140,255,0.55)"/>
+        <circle cx="54" cy="25" r="5" fill="rgba(255,150,100,0.55)"/>
+        <circle cx="20" cy="39" r="5" fill="rgba(100,210,230,0.55)"/>
+        <circle cx="40" cy="39" r="5" fill="rgba(255,200,150,0.55)"/>
+        <circle cx="58" cy="39" r="5" fill="rgba(200,160,255,0.55)"/>
+      </svg>
+    </div>
+
+    <!-- Dinosaur -->
+    <div class="math-symbol toy-icon" style="top: 17%; left: 25%; animation-delay: 2.1s;">
+      <svg viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg" width="60" height="60">
+        <ellipse cx="38" cy="44" rx="20" ry="14" fill="rgba(150,230,180,0.42)" stroke="rgba(100,210,150,0.5)" stroke-width="1.5"/>
+        <ellipse cx="24" cy="32" rx="12" ry="10" fill="rgba(150,230,180,0.42)" stroke="rgba(100,210,150,0.5)" stroke-width="1.5"/>
+        <path d="M24 22 Q28 12 32 16 Q28 20 34 18 Q30 24 36 22" fill="rgba(150,230,180,0.5)" stroke="rgba(100,210,150,0.5)" stroke-width="1"/>
+        <circle cx="20" cy="30" r="2" fill="rgba(80,180,120,0.8)"/>
+        <ellipse cx="28" cy="36" rx="3" ry="2" fill="rgba(180,240,200,0.5)"/>
+        <line x1="24" y1="58" x2="20" y2="68" stroke="rgba(100,210,150,0.5)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="34" y1="58" x2="30" y2="68" stroke="rgba(100,210,150,0.5)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="46" y1="58" x2="44" y2="68" stroke="rgba(100,210,150,0.5)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="56" y1="56" x2="58" y2="66" stroke="rgba(100,210,150,0.5)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M56 44 Q66 40 64 50" fill="rgba(150,230,180,0.42)" stroke="rgba(100,210,150,0.5)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- Butterfly -->
+    <div class="math-symbol toy-icon" style="bottom: 28%; left: 20%; animation-delay: 0.6s;">
+      <svg viewBox="0 0 70 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="52">
+        <ellipse cx="20" cy="22" rx="18" ry="14" fill="rgba(255,180,240,0.42)" stroke="rgba(240,130,220,0.5)" stroke-width="1.5"/>
+        <ellipse cx="50" cy="22" rx="18" ry="14" fill="rgba(180,210,255,0.42)" stroke="rgba(140,180,255,0.5)" stroke-width="1.5"/>
+        <ellipse cx="22" cy="40" rx="12" ry="9" fill="rgba(255,210,180,0.42)" stroke="rgba(240,170,130,0.5)" stroke-width="1.5"/>
+        <ellipse cx="48" cy="40" rx="12" ry="9" fill="rgba(200,240,200,0.42)" stroke="rgba(150,210,150,0.5)" stroke-width="1.5"/>
+        <ellipse cx="35" cy="28" rx="3" ry="14" fill="rgba(180,140,255,0.5)" stroke="rgba(160,110,240,0.5)" stroke-width="1"/>
+        <circle cx="35" cy="14" r="3" fill="rgba(180,140,255,0.6)"/>
+        <path d="M33 12 Q28 6 24 8" stroke="rgba(180,140,255,0.5)" stroke-width="1.2" fill="none"/>
+        <path d="M37 12 Q42 6 46 8" stroke="rgba(180,140,255,0.5)" stroke-width="1.2" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Cat -->
+    <div class="math-symbol toy-icon" style="top: 85%; left: 30%; animation-delay: 1.9s;">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="56" height="56">
+        <circle cx="32" cy="34" rx="18" ry="18" fill="rgba(255,220,180,0.42)" stroke="rgba(240,180,120,0.5)" stroke-width="1.5"/>
+        <circle cx="32" cy="34" r="18" fill="rgba(255,220,180,0.42)" stroke="rgba(240,180,120,0.5)" stroke-width="1.5"/>
+        <polygon points="14,22 10,8 22,16" fill="rgba(255,220,180,0.5)" stroke="rgba(240,180,120,0.5)" stroke-width="1.5"/>
+        <polygon points="50,22 54,8 42,16" fill="rgba(255,220,180,0.5)" stroke="rgba(240,180,120,0.5)" stroke-width="1.5"/>
+        <circle cx="24" cy="32" r="3" fill="rgba(100,80,60,0.6)"/>
+        <circle cx="40" cy="32" r="3" fill="rgba(100,80,60,0.6)"/>
+        <path d="M28 38 Q32 41 36 38" stroke="rgba(200,140,100,0.6)" stroke-width="1.5" fill="none"/>
+        <line x1="20" y1="36" x2="8" y2="33" stroke="rgba(200,160,120,0.5)" stroke-width="1"/>
+        <line x1="20" y1="38" x2="8" y2="38" stroke="rgba(200,160,120,0.5)" stroke-width="1"/>
+        <line x1="44" y1="36" x2="56" y2="33" stroke="rgba(200,160,120,0.5)" stroke-width="1"/>
+        <line x1="44" y1="38" x2="56" y2="38" stroke="rgba(200,160,120,0.5)" stroke-width="1"/>
+        <path d="M32 52 Q38 56 42 52 Q42 60 32 62 Q22 60 22 52 Q26 56 32 52Z" fill="rgba(255,200,160,0.42)" stroke="rgba(240,180,120,0.5)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Pencil -->
+    <div class="math-symbol toy-icon" style="top: 48%; right: 20%; animation-delay: 2.4s;">
+      <svg viewBox="0 0 24 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="72">
+        <rect x="4" y="12" width="16" height="50" rx="2" fill="rgba(255,230,120,0.45)" stroke="rgba(220,190,80,0.5)" stroke-width="1.5"/>
+        <polygon points="4,62 20,62 12,76" fill="rgba(255,200,150,0.5)" stroke="rgba(220,170,100,0.5)" stroke-width="1.5"/>
+        <polygon points="10,72 14,72 12,76" fill="rgba(80,60,50,0.5)"/>
+        <rect x="4" y="12" width="16" height="10" rx="2" fill="rgba(255,180,180,0.5)" stroke="rgba(230,140,140,0.5)" stroke-width="1.5"/>
+        <rect x="4" y="8" width="16" height="6" rx="1" fill="rgba(200,200,200,0.45)" stroke="rgba(180,180,180,0.5)" stroke-width="1"/>
+        <line x1="8" y1="22" x2="8" y2="62" stroke="rgba(200,170,60,0.35)" stroke-width="1"/>
+        <line x1="16" y1="22" x2="16" y2="62" stroke="rgba(200,170,60,0.35)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Flower -->
+    <div class="math-symbol toy-icon" style="top: 3%; left: 38%; animation-delay: 1.0s;">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="56" height="56">
+        <ellipse cx="32" cy="18" rx="8" ry="12" fill="rgba(255,180,200,0.45)" stroke="rgba(240,140,170,0.5)" stroke-width="1.5"/>
+        <ellipse cx="32" cy="46" rx="8" ry="12" fill="rgba(255,180,200,0.45)" stroke="rgba(240,140,170,0.5)" stroke-width="1.5"/>
+        <ellipse cx="18" cy="32" rx="12" ry="8" fill="rgba(255,210,160,0.45)" stroke="rgba(240,180,120,0.5)" stroke-width="1.5"/>
+        <ellipse cx="46" cy="32" rx="12" ry="8" fill="rgba(255,210,160,0.45)" stroke="rgba(240,180,120,0.5)" stroke-width="1.5"/>
+        <ellipse cx="21" cy="21" rx="8" ry="10" transform="rotate(-45 21 21)" fill="rgba(200,180,255,0.42)" stroke="rgba(170,140,240,0.5)" stroke-width="1.5"/>
+        <ellipse cx="43" cy="21" rx="8" ry="10" transform="rotate(45 43 21)" fill="rgba(200,180,255,0.42)" stroke="rgba(170,140,240,0.5)" stroke-width="1.5"/>
+        <ellipse cx="21" cy="43" rx="8" ry="10" transform="rotate(45 21 43)" fill="rgba(180,230,200,0.42)" stroke="rgba(130,200,160,0.5)" stroke-width="1.5"/>
+        <ellipse cx="43" cy="43" rx="8" ry="10" transform="rotate(-45 43 43)" fill="rgba(180,230,200,0.42)" stroke="rgba(130,200,160,0.5)" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="8" fill="rgba(255,240,100,0.55)" stroke="rgba(220,200,60,0.6)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- Car -->
+    <div class="math-symbol toy-icon" style="bottom: 10%; left: 38%; animation-delay: 2.8s;">
+      <svg viewBox="0 0 80 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="72" height="44">
+        <rect x="6" y="22" width="68" height="20" rx="5" fill="rgba(180,210,255,0.42)" stroke="rgba(140,180,240,0.5)" stroke-width="1.5"/>
+        <path d="M16 22 Q22 8 40 8 Q58 8 64 22" fill="rgba(200,225,255,0.45)" stroke="rgba(140,180,240,0.5)" stroke-width="1.5"/>
+        <rect x="18" y="12" width="18" height="12" rx="2" fill="rgba(180,240,255,0.4)" stroke="rgba(120,210,240,0.4)" stroke-width="1"/>
+        <rect x="42" y="12" width="18" height="12" rx="2" fill="rgba(180,240,255,0.4)" stroke="rgba(120,210,240,0.4)" stroke-width="1"/>
+        <circle cx="20" cy="42" r="7" fill="rgba(100,100,140,0.45)" stroke="rgba(80,80,120,0.5)" stroke-width="1.5"/>
+        <circle cx="20" cy="42" r="3" fill="rgba(180,180,220,0.5)"/>
+        <circle cx="60" cy="42" r="7" fill="rgba(100,100,140,0.45)" stroke="rgba(80,80,120,0.5)" stroke-width="1.5"/>
+        <circle cx="60" cy="42" r="3" fill="rgba(180,180,220,0.5)"/>
+        <rect x="8" y="28" width="10" height="6" rx="1" fill="rgba(255,240,100,0.5)"/>
+        <rect x="62" y="28" width="10" height="6" rx="1" fill="rgba(255,100,100,0.5)"/>
+      </svg>
+    </div>
+
+    <!-- Fish -->
+    <div class="math-symbol toy-icon" style="top: 62%; left: 25%; animation-delay: 1.7s;">
+      <svg viewBox="0 0 72 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="66" height="44">
+        <ellipse cx="32" cy="24" rx="24" ry="14" fill="rgba(120,210,240,0.42)" stroke="rgba(80,180,220,0.5)" stroke-width="1.5"/>
+        <path d="M56 24 Q68 14 70 24 Q68 34 56 24Z" fill="rgba(100,190,220,0.45)" stroke="rgba(80,180,220,0.5)" stroke-width="1.5"/>
+        <circle cx="18" cy="20" r="3" fill="rgba(50,140,180,0.7)"/>
+        <circle cx="19" cy="19" r="1" fill="rgba(200,230,255,0.7)"/>
+        <path d="M24 18 Q32 14 40 18" stroke="rgba(80,180,220,0.4)" stroke-width="1" fill="none"/>
+        <path d="M22 24 Q32 28 42 24" stroke="rgba(80,180,220,0.4)" stroke-width="1" fill="none"/>
+        <path d="M8 24 Q4 18 2 24" stroke="rgba(80,180,220,0.5)" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Ball -->
+    <div class="math-symbol toy-icon" style="top: 33%; right: 22%; animation-delay: 3.2s;">
+      <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="50" height="50">
+        <circle cx="28" cy="28" r="24" fill="rgba(255,180,160,0.42)" stroke="rgba(240,140,120,0.5)" stroke-width="1.5"/>
+        <path d="M4 28 Q14 16 28 14 Q42 16 52 28" stroke="rgba(240,140,120,0.45)" stroke-width="2" fill="none"/>
+        <path d="M4 28 Q14 40 28 42 Q42 40 52 28" stroke="rgba(240,140,120,0.45)" stroke-width="2" fill="none"/>
+        <line x1="28" y1="4" x2="28" y2="52" stroke="rgba(240,140,120,0.4)" stroke-width="2"/>
+        <ellipse cx="28" cy="28" rx="10" ry="24" stroke="rgba(240,140,120,0.3)" stroke-width="1.5" fill="none"/>
+        <ellipse cx="22" cy="18" rx="5" ry="7" fill="rgba(255,255,255,0.15)"/>
+      </svg>
+    </div>
+
+    <!-- Puzzle piece -->
+    <div class="math-symbol toy-icon" style="bottom: 22%; right: 22%; animation-delay: 2.6s;">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" width="54" height="54">
+        <path d="M6 6 H26 Q26 0 32 0 Q38 0 38 6 H54 V26 Q60 26 60 32 Q60 38 54 38 V54 H34 Q34 60 28 60 Q22 60 22 54 H6 V38 Q0 38 0 32 Q0 26 6 26 Z" fill="rgba(200,160,255,0.38)" stroke="rgba(180,130,240,0.5)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+  <!-- Math symbols background -->
+  <div class="math-symbols" aria-hidden="true">
+    <div class="math-symbol" style="top: 5%; left: 5%; animation-delay: 0s;">∑</div>
+    <div class="math-symbol" style="top: 10%; right: 8%; animation-delay: 0.2s;">∫</div>
+    <div class="math-symbol" style="top: 25%; left: 10%; animation-delay: 0.4s; font-size: 3rem;">π</div>
+    <div class="math-symbol" style="top: 35%; right: 12%; animation-delay: 0.6s;">√</div>
+    <div class="math-symbol" style="top: 50%; left: 8%; animation-delay: 0.8s;">∞</div>
+    <div class="math-symbol" style="top: 60%; right: 10%; animation-delay: 1s;">≈</div>
+    <div class="math-symbol" style="top: 70%; left: 12%; animation-delay: 1.2s; font-size: 2.2rem;">⊕</div>
+    <div class="math-symbol" style="top: 80%; right: 8%; animation-delay: 1.4s;">±</div>
+    <div class="math-symbol" style="top: 90%; left: 10%; animation-delay: 1.6s; font-size: 2rem;">α</div>
+    <div class="math-symbol" style="bottom: 8%; right: 15%; animation-delay: 1.8s; font-size: 2.8rem;">β</div>
+    <div class="math-symbol" style="top: 15%; left: 50%; animation-delay: 0.3s; font-size: 1.8rem;">×</div>
+    <div class="math-symbol" style="top: 45%; right: 35%; animation-delay: 0.5s;">÷</div>
+    <div class="math-symbol" style="top: 75%; left: 40%; animation-delay: 1.3s; font-size: 2.3rem;">Σ</div>
+    <div class="math-symbol" style="bottom: 15%; left: 15%; animation-delay: 0.9s;">θ</div>
+    <div class="math-symbol" style="top: 30%; right: 48%; animation-delay: 1.5s;">∆</div>
+    <div class="math-symbol" style="top: 7%; right: 28%; animation-delay: 2.0s; font-size: 2rem;">1+1</div>
+    <div class="math-symbol" style="top: 20%; left: 32%; animation-delay: 2.3s; font-size: 1.9rem;">2²</div>
+    <div class="math-symbol" style="top: 42%; left: 22%; animation-delay: 0.7s; font-size: 2.1rem;">%</div>
+    <div class="math-symbol" style="top: 55%; right: 28%; animation-delay: 1.1s; font-size: 2.4rem;">≠</div>
+    <div class="math-symbol" style="bottom: 32%; right: 40%; animation-delay: 1.7s; font-size: 2rem;">φ</div>
+    <div class="math-symbol" style="bottom: 12%; left: 48%; animation-delay: 2.5s; font-size: 2.6rem;">λ</div>
+    <div class="math-symbol" style="top: 38%; right: 5%; animation-delay: 3.0s; font-size: 1.8rem;">μ</div>
+    <div class="math-symbol" style="top: 65%; left: 48%; animation-delay: 2.2s; font-size: 2rem;">∇</div>
+    <div class="math-symbol" style="top: 18%; right: 42%; animation-delay: 0.8s; font-size: 3rem;">3</div>
+    <div class="math-symbol" style="bottom: 40%; left: 5%; animation-delay: 1.4s; font-size: 2.8rem;">7</div>
+  </div>
+
+  <main class="card">
+    <h1 class="name">Iryna Vlasova</h1>
+
+    <ul class="role-list">
+      <li>Nauczycielka wychowania przedszkolnego</li>
+      <li>Wykładowczyni arytmetyki mentalnej</li>
+      <li>Nauczycielka matematyki</li>
+    </ul>
+
+    <section class="books" aria-label="Książki autorskie">
+      <p class="books-title">Autorka publikacji edukacyjnych:</p>
+      <ul class="books-list">
+        <li>"Ogród arytmetyki mentalnej"</li>
+        <li>"Workbook Step by Step arytmetyki mentalnej"</li>
+        <li>"Sudoku dla dzieci"</li>
+      </ul>
+    </section>
+
+    <section class="socials" aria-label="Media społecznościowe">
+      <a class="social" href="https://t.me/ВСТАВЬТЕ_ВАШ_TELEGRAM" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21.5 3.3 2.8 10.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.7c.2.7.1 1 1 .9.7-.1 1-.4 1.4-.8l2.3-2.2 4.8 3.6c.9.5 1.5.2 1.7-.8l3.2-15.1c.4-1.2-.4-1.8-1.3-1.5Zm-13 10-.4 3.8-1.1-3.5L17.4 7l-8.9 6.3Z"/>
+        </svg>
+      </a>
+
+      <a class="social" href="mailto:14irinkakalinka@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm0 2v.2l9 6.6 9-6.6V7l-9 6.6L3 7Z"/>
+        </svg>
+      </a>
+
+      <a class="social" href="https://wa.me/48792475224" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 11.5A8.5 8.5 0 0 1 7.3 18.8L3 20l1.2-4A8.5 8.5 0 1 1 20 11.5Zm-4.9 1.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2l-.6.7c-.2.2-.3.2-.6.1-1.5-.7-2.5-2.3-2.7-2.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.3 0-.5l-.9-2.1c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s1 2.4 1.1 2.6c.1.2 2 3 4.8 4.1.7.3 1.2.4 1.6.5.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.1-1.3-.1-.1-.3-.2-.6-.4Z"/>
+        </svg>
+      </a>
+    </section>
+
+    <a class="cta" href="https://t.me/ВСТАВЬТЕ_ВАШ_TELEGRAM" target="_blank" rel="noopener">
+      Skontaktuj się ze mną
+    </a>
+
+    <p class="note">Telefon kontaktowy: +48 792 475 224</p>
+  </main>
+</body>
+</html>
